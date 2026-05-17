@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Campus Project Hub</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+
+    *{
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body{
+      background: #050816;
+      overflow-x: hidden;
+      color: white;
+    }
+
+    /* Glass Effect */
+    .glass{
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* Gradient Text */
+    .gradient-text{
+      background: linear-gradient(to right,#06b6d4,#8b5cf6,#ec4899);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    /* Hero Slides */
+    .slide{
+      display:none;
+      animation: fade 1s ease;
+    }
+
+    .active{
+      display:block;
+    }
+
+    @keyframes fade{
+      from{
+        opacity:0;
+        transform:scale(1.03);
+      }
+      to{
+        opacity:1;
+        transform:scale(1);
+      }
+    }
+
+    /* Neon Glow */
+    .glow:hover{
+      box-shadow: 0 0 20px #06b6d4;
+      transform: translateY(-5px);
+      transition: 0.4s;
+    }
+
+    /* Floating Animation */
+    .floating{
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float{
+      0%{
+        transform: translateY(0px);
+      }
+      50%{
+        transform: translateY(-10px);
+      }
+      100%{
+        transform: translateY(0px);
+      }
+    }
+
+    /* Dashboard Cards */
+    .dashboard-card:hover{
+      transform: scale(1.03);
+      transition: 0.4s;
+      box-shadow: 0 0 25px rgba(6,182,212,0.3);
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="fixed top-0 left-0 w-full z-50 glass">
+
+  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+
+    <!-- Left Logo -->
+    <div class="flex items-center gap-3">
+
+      <div class="w-12 h-12 rounded-full bg-cyan-500 flex items-center justify-center text-2xl font-bold shadow-lg shadow-cyan-500/50">
+        C
+      </div>
+
+      <div>
+        <h1 class="text-2xl font-bold gradient-text">
+          Campus Projector
+        </h1>
+
+        <p class="text-xs text-gray-300">
+          Innovation & Technology
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Navigation -->
+    <nav class="hidden md:flex gap-8 text-sm font-medium">
+
+      <a href="#" class="hover:text-cyan-400">Home</a>
+      <a href="#projects" class="hover:text-cyan-400">Projects</a>
+      <a href="#dashboard" class="hover:text-cyan-400">Dashboard</a>
+      <a href="#Advanced features" class="hover:text-cyan-400">Features</a>
+      <a href="#contact" class="hover:text-cyan-400">Contact</a>
+
+    </nav>
+
+    <!-- Right Side -->
+    <div class="flex items-center gap-4">
+
+      <!-- Right Top Corner Logo -->
+      <div class="hidden md:flex w-12 h-12 rounded-full bg-purple-500 items-center justify-center shadow-lg shadow-purple-500/50 floating">
+
+        <i class="fa-solid fa-graduation-cap text-xl"></i>
+
+      </div>
+
+      <!-- Login Button -->
+      <button class="bg-gradient-to-r from-cyan-500 to-purple-500 px-5 py-2 rounded-full font-semibold hover:scale-105 transition-all duration-300 shadow-lg shadow-cyan-500/30">
+
+        <i class="fa-solid fa-user"></i>
+        Login
+
+      </button>
+
+    </div>
+
+  </div>
+
+</header>
+
+<!-- ================= HERO SECTION ================= -->
+
+<section class="relative h-screen overflow-hidden">
+
+  <!-- Slide 1 -->
+  <div class="slide active absolute inset-0">
+
+    <img
+      src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=2071"
+      class="w-full h-full object-cover"
+    />
+
+    <div class="absolute inset-0 bg-black/70"></div>
+
+    <div class="absolute inset-0 flex items-center">
+
+      <div class="max-w-7xl mx-auto px-6">
+
+        <h1 class="text-5xl md:text-7xl font-black leading-tight">
+          Future of
+          <span class="gradient-text">Campus Projects</span>
+        </h1>
+
+        <p class="mt-6 text-gray-300 max-w-2xl text-lg">
+          Explore innovative mini projects, major projects, AI systems,
+          IoT technologies and smart dashboards for students.
+        </p>
+
+        <div class="mt-8 flex gap-4 flex-wrap">
+
+          <button class="bg-cyan-500 px-7 py-3 rounded-xl font-semibold glow">
+            Explore Projects
+          </button>
+
+          <button class="border border-cyan-400 px-7 py-3 rounded-xl hover:bg-cyan-500/20 transition">
+            Watch Demo
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide absolute inset-0">
+
+    <img
+      src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=2070"
+      class="w-full h-full object-cover"
+    />
+
+    <div class="absolute inset-0 bg-black/70"></div>
+
+    <div class="absolute inset-0 flex items-center">
+
+      <div class="max-w-7xl mx-auto px-6">
+
+        <h1 class="text-5xl md:text-7xl font-black">
+          Smart AI &
+          <span class="gradient-text">IoT Projects</span>
+        </h1>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="slide absolute inset-0">
+
+    <img
+      src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=2072"
+      class="w-full h-full object-cover"
+    />
+
+    <div class="absolute inset-0 bg-black/70"></div>
+
+    <div class="absolute inset-0 flex items-center">
+
+      <div class="max-w-7xl mx-auto px-6">
+
+        <h1 class="text-5xl md:text-7xl font-black">
+          Innovation Through
+          <span class="gradient-text">Technology</span>
+        </h1>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Arrows -->
+  <button onclick="prevSlide()" class="absolute left-5 top-1/2 -translate-y-1/2 bg-white/10 p-4 rounded-full backdrop-blur-lg z-20 hover:bg-cyan-500">
+    ❮
+  </button>
+
+  <button onclick="nextSlide()" class="absolute right-5 top-1/2 -translate-y-1/2 bg-white/10 p-4 rounded-full backdrop-blur-lg z-20 hover:bg-cyan-500">
+    ❯
+  </button>
+
+</section>
+
+<!-- ================= DASHBOARD ================= -->
+
+<section id="dashboard" class="py-20 px-6">
+
+  <div class="max-w-7xl mx-auto">
+
+    <div class="text-center mb-16">
+
+      <h2 class="text-5xl font-bold">
+        Campus
+        <span class="gradient-text">Dashboard</span>
+      </h2>
+
+      <p class="text-gray-400 mt-4">
+        Smart analytics and project insights
+      </p>
+
+    </div>
+
+    <div class="grid md:grid-cols-4 gap-8">
+
+      <div class="glass rounded-3xl p-8 dashboard-card">
+
+        <h3 class="text-gray-400">Total Projects</h3>
+
+        <h1 class="text-5xl font-bold mt-4 text-cyan-400">
+          350+
+        </h1>
+
+      </div>
+
+      <div class="glass rounded-3xl p-8 dashboard-card">
+
+        <h3 class="text-gray-400">Students</h3>
+
+        <h1 class="text-5xl font-bold mt-4 text-pink-400">
+          1200+
+        </h1>
+
+      </div>
+
+      <div class="glass rounded-3xl p-8 dashboard-card">
+
+        <h3 class="text-gray-400">Mini Projects</h3>
+
+        <h1 class="text-5xl font-bold mt-4 text-green-400">
+          180+
+        </h1>
+
+      </div>
+
+      <div class="glass rounded-3xl p-8 dashboard-card">
+
+        <h3 class="text-gray-400">Awards</h3>
+
+        <h1 class="text-5xl font-bold mt-4 text-yellow-400">
+          25+
+        </h1>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ================= PROJECTS ================= -->
+
+<section id="projects" class="py-20 px-6">
+
+  <div class="max-w-7xl mx-auto">
+
+    <div class="flex justify-between items-center mb-14 flex-wrap gap-4">
+
+      <h2 class="text-5xl font-bold">
+        Trending
+        <span class="gradient-text">Projects</span>
+      </h2>
+
+      <button class="bg-gradient-to-r from-cyan-500 to-purple-500 px-6 py-3 rounded-xl font-semibold">
+        View All
+      </button>
+
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-10">
+
+      <!-- Project Card -->
+      <div class="glass rounded-3xl overflow-hidden glow">
+
+        <img
+          src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=2070"
+          class="h-60 w-full object-cover"
+        />
+
+        <div class="p-6">
+
+          <div class="flex gap-2 mb-4">
+
+            <span class="bg-cyan-500/20 text-cyan-300 px-3 py-1 rounded-full text-sm">
+              IoT
+            </span>
+
+            <span class="bg-purple-500/20 text-purple-300 px-3 py-1 rounded-full text-sm">
+              AI
+            </span>
+
+          </div>
+
+          <h3 class="text-2xl font-bold">
+            Smart Attendance System
+          </h3>
+
+          <p class="text-gray-400 mt-4">
+            AI powered face recognition attendance management system.
+          </p>
+
+          <button class="mt-6 bg-cyan-500 px-5 py-2 rounded-xl">
+            View Details
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- Card 2 -->
+      <div class="glass rounded-3xl overflow-hidden glow">
+
+        <img
+          src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=2070"
+          class="h-60 w-full object-cover"
+        />
+
+        <div class="p-6">
+
+          <div class="flex gap-2 mb-4">
+
+            <span class="bg-pink-500/20 text-pink-300 px-3 py-1 rounded-full text-sm">
+              Robotics
+            </span>
+
+          </div>
+
+          <h3 class="text-2xl font-bold">
+            Fire Rescue Robot
+          </h3>
+
+          <p class="text-gray-400 mt-4">
+            Autonomous robot for emergency rescue operations.
+          </p>
+
+          <button class="mt-6 bg-purple-500 px-5 py-2 rounded-xl">
+            View Details
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- Card 3 -->
+      <div class="glass rounded-3xl overflow-hidden glow">
+
+        <img
+          src="image4.png"
+          class="h-60 w-full object-cover"
+        />
+
+        <div class="p-6">
+
+          <div class="flex gap-2 mb-4">
+
+            <span class="bg-green-500/20 text-green-300 px-3 py-1 rounded-full text-sm">
+              Web
+            </span>
+
+          </div>
+
+          <h3 class="text-2xl font-bold">
+            Campus Portal
+          </h3>
+
+          <p class="text-gray-400 mt-4">
+            Student dashboard portal with smart analytics and login system.
+          </p>
+
+          <button class="mt-6 bg-green-500 px-5 py-2 rounded-xl">
+            View Details
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+
+
+
+
+
+<!-- FEATURES -->
+ <section id="Advanced features" class="py-20 px-6">
+<section id="features" class="py-24">
+
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="text-center mb-20">
+      <h2 class="text-5xl font-black gradient-text">
+        Advanced Features
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-10">
+
+      <div class="card tilt glass rounded-3xl overflow-hidden hover:-translate-y-3 transition duration-500">
+
+        <img src="image1.png"
+        class="h-60 w-full object-cover hover:scale-110 transition duration-700">
+
+        <div class="p-8">
+          <div class="w-16 h-16 rounded-2xl bg-cyan-400 text-black flex items-center justify-center text-3xl mb-6 neon">
+            <i class="ri-robot-line">AI</i>
+          </div>
+
+          <h3 class="text-3xl font-bold mb-4">
+            AI Assistant
+          </h3>
+
+          <p class="text-gray-400">
+            Smart chatbot for campus support and project suggestions.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="card tilt glass rounded-3xl overflow-hidden hover:-translate-y-3 transition duration-500">
+
+        <img src="image3.png"
+        class="h-60 w-full object-cover hover:scale-110 transition duration-700">
+
+        <div class="p-8">
+          <div class="w-16 h-16 rounded-2xl bg-purple-500 text-white flex items-center justify-center text-3xl mb-6">
+            <i class="ri-team-line">C</i>
+          </div>
+
+          <h3 class="text-3xl font-bold mb-4">
+            Collaboration
+          </h3>
+
+          <p class="text-gray-400">
+            Team up with students, mentors and developers.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="card tilt glass rounded-3xl overflow-hidden hover:-translate-y-3 transition duration-500">
+
+        <img src="image2.png"
+        class="h-60 w-full object-cover hover:scale-110 transition duration-700">
+
+        <div class="p-8">
+          <div class="w-16 h-16 rounded-2xl bg-pink-500 text-white flex items-center justify-center text-3xl mb-6">
+            <i class="ri-rocket-line">I</i>
+          </div>
+
+          <h3 class="text-3xl font-bold mb-4">
+            Innovation
+          </h3>
+
+          <p class="text-gray-400">
+            Modern futuristic platform with advanced UI/UX.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+</section>
+<!-- AI CHAT -->
+<div class="fixed bottom-6 right-6 z-50">
+
+  <button class="w-16 h-16 rounded-full bg-cyan-400 text-black text-3xl neon hover:scale-110 transition px-4">
+    <i class="ri-chat-3-line text-white">AI</i>
+  </button>
+
+</div>
+
+
+
+
+
+ 
+<!-- ================= GOOGLE MAP ================= -->
+
+<section id="contact" class="py-20 px-6">
+
+  <div class="max-w-7xl mx-auto">
+
+    <h2 class="text-5xl font-bold text-center mb-12">
+
+      College
+      <span class="gradient-text">Location</span>
+
+    </h2>
+
+    <div class="rounded-3xl overflow-hidden shadow-2xl">
+
+      <iframe
+        src="https://maps.google.com/maps?q=Government%20Polytechnic%20College%20Chintamani&t=&z=13&ie=UTF8&iwloc=&output=embed"
+         width="500"
+        height="450" 
+         class="w-full h-[350px]"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy">
+      </iframe>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="border-t border-white/10 py-14 px-6">
+
+  <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-10">
+
+    <div>
+
+      <h2 class="text-3xl font-bold gradient-text">
+        Campus Projector
+      </h2>
+
+      <p class="text-gray-400 mt-4">
+        Smart innovation platform for student projects and technology.
+      </p>
+
+    </div>
+
+    <div>
+
+      <h3 class="text-xl font-semibold mb-4">
+        Quick Links
+      </h3>
+
+      <ul class="space-y-3 text-gray-400">
+
+        <li>Home</li>
+        <li>Projects</li>
+        <li>Dashboard</li>
+        <li>Gallery</li>
+
+      </ul>
+
+    </div>
+
+    <div>
+
+      <h3 class="text-xl font-semibold mb-4">
+        Technologies
+      </h3>
+
+      <ul class="space-y-3 text-gray-400">
+
+        <li>Artificial Intelligence</li>
+        <li>Machine Learning</li>
+        <li>IoT Systems</li>
+        <li>Web Development</li>
+
+      </ul>
+
+    </div>
+
+    <div>
+
+      <h3 class="text-xl font-semibold mb-4">
+        Subscribe
+      </h3>
+
+      <div class="flex">
+
+        <input
+          type="email"
+          placeholder="Email"
+          class="bg-slate-900 p-3 rounded-l-xl w-full outline-none"
+        />
+
+        <button class="bg-cyan-500 px-5 rounded-r-xl">
+          Go
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="text-center text-gray-500 mt-12">
+
+    © 2026 Campus Projector | Designed with Tailwind CSS
+
+  </div>
+
+</footer>
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+  let slides = document.querySelectorAll(".slide");
+
+  let index = 0;
+
+  function showSlide(i){
+
+    slides.forEach(slide=>{
+      slide.classList.remove("active");
+    });
+
+    slides[i].classList.add("active");
+
+  }
+
+  function nextSlide(){
+
+    index++;
+
+    if(index >= slides.length){
+      index = 0;
+    }
+
+    showSlide(index);
+
+  }
+
+  function prevSlide(){
+
+    index--;
+
+    if(index < 0){
+      index = slides.length - 1;
+    }
+
+    showSlide(index);
+
+  }
+
+  setInterval(nextSlide,5000);
+
+</script>
+
+</body>
+</html>
