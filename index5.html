@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Campus Project</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Remix Icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css"
+    rel="stylesheet"
+  />
+
+  <style>
+    .glass {
+      backdrop-filter: blur(12px);
+      background: rgba(255,255,255,0.1);
+    }
+
+    .hero-overlay {
+      background: linear-gradient(
+        to right,
+        rgba(0,0,0,0.75),
+        rgba(0,0,0,0.3)
+      );
+    }
+
+    .slide {
+      display: none;
+    }
+
+    .active-slide {
+      display: block;
+      animation: fade 0.7s ease;
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0;
+        transform: scale(1.02);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-gray-950 text-white overflow-x-hidden">
+
+  <!-- ================= HEADER ================= -->
+  <header class="fixed top-0 left-0 w-full z-50 glass border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+      <!-- Logo -->
+      <div class="flex items-center gap-2">
+        <div class="w-10 h-10 rounded-xl bg-cyan-400 flex items-center justify-center text-black font-bold text-xl">
+          VTU
+        </div>
+        <h1 class="text-2xl font-bold tracking-wide">
+          Campus<span class="text-cyan-400">Project</span>
+        </h1>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="hidden md:flex gap-8 text-gray-300 font-medium">
+        <a href="#" class="hover:text-cyan-400 transition">Home</a>
+        <a href="#" class="hover:text-cyan-400 transition">Projects</a>
+        <a href="#" class="hover:text-cyan-400 transition">Events</a>
+        <a href="#" class="hover:text-cyan-400 transition">About</a>
+        <a href="#" class="hover:text-cyan-400 transition">Contact</a>
+      </nav>
+
+      <!-- Unique Login Button -->
+      <button class="relative group overflow-hidden px-6 py-3 rounded-full bg-cyan-400 text-black font-bold transition-all duration-500 hover:scale-105">
+        <span class="relative z-10">Login</span>
+
+        <span class="absolute inset-0 bg-white scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500"></span>
+
+        <span class="absolute inset-0 flex items-center justify-center text-black font-bold opacity-0 group-hover:opacity-100 transition duration-500 z-20">
+          Welcome Back
+        </span>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section class="relative h-screen">
+
+    <!-- Slides -->
+    <div class="slide active-slide absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1974&auto=format&fit=crop"
+        class="w-full h-full object-cover"
+      />
+
+      <div class="hero-overlay absolute inset-0"></div>
+
+      <div class="absolute inset-0 flex items-center">
+        <div class="max-w-7xl mx-auto px-6">
+          <h1 class="text-5xl md:text-7xl font-black leading-tight">
+            Build Your <span class="text-cyan-400">Campus Future</span>
+          </h1>
+
+          <p class="mt-6 text-lg text-gray-300 max-w-2xl">
+            Showcase projects, events, innovation, and connect students with technology.
+          </p>
+
+          <div class="mt-8 flex gap-4">
+            <button class="bg-cyan-400 hover:bg-cyan-300 text-black px-8 py-4 rounded-full font-bold transition">
+              Explore
+            </button>
+
+            <button class="border border-white/30 hover:bg-white hover:text-black px-8 py-4 rounded-full transition">
+              Learn More
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2070&auto=format&fit=crop"
+        class="w-full h-full object-cover"
+      />
+
+      <div class="hero-overlay absolute inset-0"></div>
+
+      <div class="absolute inset-0 flex items-center">
+        <div class="max-w-7xl mx-auto px-6">
+          <h1 class="text-5xl md:text-7xl font-black">
+            Innovation Starts <span class="text-cyan-400">Here</span>
+          </h1>
+
+          <p class="mt-6 text-lg text-gray-300 max-w-2xl">
+            Empower students with modern projects, workshops, and collaboration.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=2071&auto=format&fit=crop"
+        class="w-full h-full object-cover"
+      />
+
+      <div class="hero-overlay absolute inset-0"></div>
+
+      <div class="absolute inset-0 flex items-center">
+        <div class="max-w-7xl mx-auto px-6">
+          <h1 class="text-5xl md:text-7xl font-black">
+            Create. Learn. <span class="text-cyan-400">Lead.</span>
+          </h1>
+
+          <p class="mt-6 text-lg text-gray-300 max-w-2xl">
+            Design next-generation campus experiences with creativity and teamwork.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Carousel Buttons -->
+    <button
+      id="prev"
+      class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-cyan-400 hover:text-black w-14 h-14 rounded-full text-2xl backdrop-blur-lg transition"
+    >
+      <i class="ri-arrow-left-s-line"></i>
+    </button>
+
+    <button
+      id="next"
+      class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-cyan-400 hover:text-black w-14 h-14 rounded-full text-2xl backdrop-blur-lg transition"
+    >
+      <i class="ri-arrow-right-s-line"></i>
+    </button>
+
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section class="py-24 bg-gray-900">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-bold">
+          Why Choose <span class="text-cyan-400">Campus Project</span>
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+
+        <div class="bg-gray-800 p-8 rounded-3xl hover:-translate-y-2 transition">
+          <div class="w-16 h-16 rounded-2xl bg-cyan-400 flex items-center justify-center text-black text-3xl mb-6">
+            <i class="ri-code-box-line"></i>
+          </div>
+
+          <h3 class="text-2xl font-bold mb-4">Smart Projects</h3>
+
+          <p class="text-gray-400">
+            Showcase innovative student projects with modern technology and AI integration.
+          </p>
+        </div>
+
+        <div class="bg-gray-800 p-8 rounded-3xl hover:-translate-y-2 transition">
+          <div class="w-16 h-16 rounded-2xl bg-cyan-400 flex items-center justify-center text-black text-3xl mb-6">
+            <i class="ri-team-line"></i>
+          </div>
+
+          <h3 class="text-2xl font-bold mb-4">Student Community</h3>
+
+          <p class="text-gray-400">
+            Connect students, mentors, and faculty members on one platform.
+          </p>
+        </div>
+
+        <div class="bg-gray-800 p-8 rounded-3xl hover:-translate-y-2 transition">
+          <div class="w-16 h-16 rounded-2xl bg-cyan-400 flex items-center justify-center text-black text-3xl mb-6">
+            <i class="ri-rocket-line"></i>
+          </div>
+
+          <h3 class="text-2xl font-bold mb-4">Future Ready</h3>
+
+          <p class="text-gray-400">
+            Create advanced solutions for real-world campus and industry problems.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-black border-t border-white/10 py-10">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="grid md:grid-cols-4 gap-10">
+
+        <div>
+          <h2 class="text-3xl font-bold text-cyan-400">
+            CampusProject
+          </h2>
+
+          <p class="mt-4 text-gray-400">
+            Modern platform for campus innovation and collaboration.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-bold mb-4">Quick Links</h3>
+
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="#" class="hover:text-cyan-400">Home</a></li>
+            <li><a href="#" class="hover:text-cyan-400">Projects</a></li>
+            <li><a href="#" class="hover:text-cyan-400">Events</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-bold mb-4">Resources</h3>
+
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="#" class="hover:text-cyan-400">Documentation</a></li>
+            <li><a href="#" class="hover:text-cyan-400">Support</a></li>
+            <li><a href="#" class="hover:text-cyan-400">Help Center</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-bold mb-4">Follow Us</h3>
+
+          <div class="flex gap-4 text-2xl">
+            <a href="#" class="hover:text-cyan-400"><i class="ri-instagram-line"></i></a>
+            <a href="#" class="hover:text-cyan-400"><i class="ri-linkedin-box-line"></i></a>
+            <a href="#" class="hover:text-cyan-400"><i class="ri-github-line"></i></a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="border-t border-white/10 mt-10 pt-6 text-center text-gray-500">
+        © 2026 Campus Project. All rights reserved.
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    const slides = document.querySelectorAll(".slide");
+    const nextBtn = document.getElementById("next");
+    const prevBtn = document.getElementById("prev");
+
+    let current = 0;
+
+    function showSlide(index) {
+      slides.forEach((slide) => {
+        slide.classList.remove("active-slide");
+      });
+
+      slides[index].classList.add("active-slide");
+    }
+
+    nextBtn.addEventListener("click", () => {
+      current++;
+
+      if (current >= slides.length) {
+        current = 0;
+      }
+
+      showSlide(current);
+    });
+
+    prevBtn.addEventListener("click", () => {
+      current--;
+
+      if (current < 0) {
+        current = slides.length - 1;
+      }
+
+      showSlide(current);
+    });
+
+    // Auto Slide
+    setInterval(() => {
+      current++;
+
+      if (current >= slides.length) {
+        current = 0;
+      }
+
+      showSlide(current);
+    }, 5000);
+  </script>
+
+</body>
+</html>
